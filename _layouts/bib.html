@@ -24,6 +24,9 @@
             <abbr class="badge">{{entry.abbr}}</abbr>
           {%- endif -%}
         {%- endif -%}
+        {%- if entry.award -%}
+          <abbr class="badge award" title="{{ entry.award }}"><i class="fas fa-trophy"></i> {{ entry.award }}</abbr>
+        {%- endif -%}
         </div>
 
         <!-- Entry bib key -->
