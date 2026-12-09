@@ -540,7 +540,7 @@ footer.sticky-bottom {
         vertical-align: top;
         margin-bottom: 0.25rem;
         line-height: 1;
-        white-space: nowrap; // one line, so it matches the venue badge height
+        white-space: normal; // wraps only when the column is too narrow
         background-color: transparent !important;
         color: var(--global-theme-color) !important;
         // inset shadow instead of a border, so the outline adds no height
@@ -553,10 +553,7 @@ footer.sticky-bottom {
           line-height: 1;
         }
         span {
-          // if the column is too narrow, truncate with "…" (full name on hover)
-          min-width: 0;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          text-align: center;
         }
       }
       .title {
