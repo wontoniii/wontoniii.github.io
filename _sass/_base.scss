@@ -536,22 +536,28 @@ footer.sticky-bottom {
         // flex so the icon's font metrics can't stretch the line box
         display: inline-flex;
         align-items: center;
-        gap: 0.3em;
+        max-width: 100%;
         vertical-align: top;
         margin-bottom: 0.25rem;
-        white-space: normal;
-        text-align: center;
         line-height: 1;
-        i {
-          line-height: 1;
-          font-size: 1em;
-        }
+        white-space: nowrap; // one line, so it matches the venue badge height
         background-color: transparent !important;
         color: var(--global-theme-color) !important;
         // inset shadow instead of a border, so the outline adds no height
         box-shadow: inset 0 0 0 1px var(--global-theme-color);
         text-decoration: none;
         cursor: default;
+        i {
+          flex-shrink: 0;
+          margin-right: 0.4em;
+          line-height: 1;
+        }
+        span {
+          // if the column is too narrow, truncate with "…" (full name on hover)
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
       }
       .title {
         font-weight: bolder;
