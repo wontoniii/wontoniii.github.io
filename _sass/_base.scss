@@ -533,11 +533,19 @@ footer.sticky-bottom {
         }
       }
       abbr.award {
-        display: inline-block;
+        // flex so the icon's font metrics can't stretch the line box
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3em;
         vertical-align: top;
         margin-bottom: 0.25rem;
         white-space: normal;
         text-align: center;
+        line-height: 1;
+        i {
+          line-height: 1;
+          font-size: 1em;
+        }
         background-color: transparent !important;
         color: var(--global-theme-color) !important;
         // inset shadow instead of a border, so the outline adds no height
